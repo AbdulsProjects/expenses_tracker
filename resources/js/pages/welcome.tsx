@@ -2,8 +2,6 @@ import { Head } from '@inertiajs/react';
 
 export default function Welcome() {
 
-    console.log(import.meta.env.VITE_APP_NAME ?? 'test')
-
     return (
         <>
             <Head title="Welcome" />
