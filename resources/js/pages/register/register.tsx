@@ -31,11 +31,11 @@ export default function Register () {
                     <span className="font-bold text-2xl pb-5">Create Account</span>
                     <form className="flex flex-col" onSubmit={handleSubmit}>
                         <label htmlFor="login-username">USERNAME</label>
-                        <CredentialsInput id="register-username" name="username" type="text" placeholder="Username" onChange={handleChange} />
+                        <CredentialsInput id="register-username" value={formData.username} name="username" type="text" placeholder="Username" onChange={handleChange} />
                         <label className="pt-3" htmlFor="login-password">PASSWORD</label>
-                        <CredentialsInput id="register-password" name="password" type="password" placeholder="Password" onChange={handleChange} />
+                        <CredentialsInput id="register-password" value={formData.password} name="password" type="password" placeholder="Password" onChange={handleChange} />
                         <label className="pt-3" htmlFor="login-confirm-password">CONFIRM PASSWORD</label>
-                        <CredentialsInput id="register-confirm-password" name="confirmPassword" type="password" placeholder="Confirm Password" onChange={handleChange} />
+                        <CredentialsInput id="register-confirm-password" value={formData.confirmPassword} name="confirmPassword" type="password" placeholder="Confirm Password" onChange={handleChange} />
                         <button className="bg-blue-500 text-white rounded-4xl h-8 mt-4 hover:bg-blue-800 cursor-pointer">Register</button>
                         <span className='text-xs pt-1 text-center'>Already have an account?<a href='/login' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Login</a></span>
                     </form>
