@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -11,6 +12,10 @@ class UserController extends Controller
             "username" => ["required", "max:15"],
             "password" => "required"
         ]);
-        return "tesssst";
+        
+        $fields["password"] = bcrypt($fields["password"]);
+        User::create($fields);
+
+        return "test";
     }
 }
