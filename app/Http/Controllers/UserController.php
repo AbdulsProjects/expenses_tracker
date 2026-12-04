@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    //Registering a user
     public function register(Request $request) {
         $fields = $request->validate([
             "username" => ["required", "max:15", Rule::unique("users", "username")],
@@ -17,6 +18,12 @@ class UserController extends Controller
         $fields["password"] = bcrypt($fields["password"]);
         auth()->guard()->login(User::create($fields));
 
+        return redirect('/');
+    }
+
+    //Logging a user out
+    public function logout() {
+        auth()->guard()->logout();
         return redirect('/');
     }
 }
