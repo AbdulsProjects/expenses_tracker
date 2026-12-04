@@ -15,6 +15,12 @@ export default function Register () {
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
+
+        if (formData.password !== formData.confirmPassword) {
+            alert('Passwords must match');
+            return;
+        }
+        
         axios.post('user/register', {username: formData.username, password: formData.password})
             .then(console.log)
             .catch(error => 
