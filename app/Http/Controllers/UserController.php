@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Validation\Rule;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -9,13 +10,13 @@ class UserController extends Controller
 {
     public function register(Request $request) {
         $fields = $request->validate([
-            "username" => ["required", "max:15"],
+            "username" => ["required", "max:15", Rule::unique("users", "username")],
             "password" => "required"
         ]);
-        
-        $fields["password"] = bcrypt($fields["password"]);
-        User::create($fields);
 
-        return "test";
+        $fields["password"] = bcrypt($fields["password"]);
+        auth()->guard()->login(User::create($fields));
+
+        return redirect('/');
     }
 }

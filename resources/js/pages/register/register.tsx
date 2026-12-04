@@ -1,7 +1,6 @@
 import CredentialsInput from "@/components/CredentialsInput";
-import { Head } from "@inertiajs/react";
+import { Head, router } from "@inertiajs/react";
 import { SubmitEvent, useState } from "react";
-import axios from 'axios';
 
 export default function Register () {
     
@@ -21,14 +20,7 @@ export default function Register () {
             return;
         }
         
-        axios.post('user/register', {username: formData.username, password: formData.password})
-            .then(console.log)
-            .catch(error => 
-                alert(error.response?.data?.errors ? 
-                    Object.entries(error.response?.data?.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, '') 
-                    : 'A critical error has occured when registering'
-                )
-            );
+        router.post('user/register', {username: formData.username, password: formData.password});
     };
 
     return (
@@ -43,7 +35,7 @@ export default function Register () {
                         <label className="pt-3" htmlFor="login-password">PASSWORD</label>
                         <CredentialsInput id="register-password" name="password" type="password" placeholder="Password" onChange={handleChange} />
                         <label className="pt-3" htmlFor="login-confirm-password">CONFIRM PASSWORD</label>
-                        <CredentialsInput id="register-confirm-password" name="password" type="password" placeholder="Confirm Password" onChange={handleChange} />
+                        <CredentialsInput id="register-confirm-password" name="confirmPassword" type="password" placeholder="Confirm Password" onChange={handleChange} />
                         <button className="bg-blue-500 text-white rounded-4xl h-8 mt-4 hover:bg-blue-800 cursor-pointer">Register</button>
                         <span className='text-xs pt-1 text-center'>Already have an account?<a href='/login' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Login</a></span>
                     </form>
