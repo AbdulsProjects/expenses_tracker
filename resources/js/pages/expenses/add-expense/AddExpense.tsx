@@ -34,12 +34,10 @@ export default function AddExpense(props: Props) {
                     return;
                 }
 
-                console.log(response.date, props.lastFetchedProps);
                 if (!response.date) { return; }
 
                 //Manually pushing the added expense to the expenses array if it's in the last fetched range
                 const dateParts = response.date.split("-");
-                console.log(dateParts, props.lastFetchedProps);
                 if (parseInt(dateParts[0]) === props.lastFetchedProps?.year && parseInt(dateParts[1]) === props.lastFetchedProps?.month) {
                     props.setExpenses(prevState => [...prevState, response]);
                 }

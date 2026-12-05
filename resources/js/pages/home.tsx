@@ -3,6 +3,7 @@ import MonthlyBudget from "./monthly-budget/MonthlyBudget";
 import Expenses from "./expenses/Expenses";
 import { useState } from "react";
 import { Expense } from "@/types/expense";
+import Breakdown from "./breakdown/Breakdown";
 
 const monthMap = {
     1: "January",
@@ -76,11 +77,10 @@ export default function Home() {
                     </div>
                     <button className="text-white hover:text-gray-300 cursor-pointer hover:underline ml-auto" onClick={() => router.post("user/logout")}>Log Out</button>
                 </div>
-                <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow min-h-0">
+                <div className="grid grid-rows-[350px_1fr] grid-cols-[1fr_600px] grow min-h-0">
                     <MonthlyBudget expenses={expenses} />
-                    <div></div>
+                    <Breakdown expenses={expenses} />
                     <Expenses expenses={expenses} setExpenses={setExpenses} lastFetchedProps={lastFetchedProps} />
-                    <div></div>
                 </div>
             </div>
         </>
