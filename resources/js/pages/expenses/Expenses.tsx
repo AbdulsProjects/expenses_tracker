@@ -6,25 +6,27 @@ interface Props {
 }
 
 export default function Expenses (props: Props) {
-
+console.log(props.expenses)
     return (
-        <div className="border-gray-300 border-r flex p-3">
-            <div className="border-gray-200 border-r grow">
+        <div className="border-gray-300 border-r flex p-3 min-h-0">
+            <div className="border-gray-200 border-r grow flex flex-col">
                 <h3 className="text-center font-bold text-xl">Expenses</h3>
-                <table className="border-black border w-full">
-                    <tr>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Amount</th>
-                    </tr>
-                    {props.expenses.map(expense => 
-                        <tr key={expense.id}>
-                            <td>{expense.name}</td>
-                            <td>{expense.category}</td>
-                            <td>{expense.amount}</td>
+                <div className="grow border-black border overflow-auto min-h-0">
+                    <table className="w-full">
+                        <tr className='bg-blue-500 top-0 sticky'>
+                            <th className='text-white'>Name</th>
+                            <th className='text-white'>Category</th>
+                            <th className='text-white'>Amount</th>
                         </tr>
-                    )}
-                </table>
+                        {props.expenses.map((expense, index) => 
+                            <tr className={index % 2 ? 'bg-blue-100' : undefined} key={expense.id}>
+                                <td className='border-r pl-1 border-black'>{expense.name}</td>
+                                <td className='border-r pl-1 border-black'>{expense.category}</td>
+                                <td className="flex justify-end pr-1">£{expense.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                            </tr>
+                        )}
+                    </table>
+                </div>
             </div>
             <div>
                 <AddExpense />

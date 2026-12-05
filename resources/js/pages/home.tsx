@@ -44,7 +44,7 @@ export default function Home() {
         //Requesting expenses
         fetch(`expense/get?from=${yearInt}-${month}-1&to=${toDate.getFullYear()}-${toDate.getMonth() + 1}-1`)
             .then(response => response.json())
-            .then(response => setExpenses(response ?? []));
+            .then(response => setExpenses((response ?? []).map((response: Omit<Expense, 'amount'> & {amount: string}) => ({...response, amount: parseFloat(response.amount)}))));
     };
 
     return (
@@ -67,7 +67,7 @@ export default function Home() {
                     </div>
                     <button className="text-white hover:text-gray-300 cursor-pointer hover:underline ml-auto" onClick={() => router.post("user/logout")}>Log Out</button>
                 </div>
-                <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow">
+                <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow min-h-0">
                     <MonthlyBudget expenses={expenses} />
                     <div></div>
                     <Expenses expenses={expenses} />
