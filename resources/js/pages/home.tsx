@@ -1,5 +1,6 @@
 import DateInput from "@/components/DateInput";
 import { Head, router } from "@inertiajs/react";
+import MonthlyBudget from "./monthly-budget";
 
 export default function Home() {
 
@@ -25,7 +26,7 @@ export default function Home() {
                     <button className="text-white hover:text-gray-300 cursor-pointer hover:underline ml-auto" onClick={logout}>Log Out</button>
                 </div>
                 <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow">
-                    <div className="border-gray-300 border-r border-b"></div>
+                    <MonthlyBudget />
                     <div></div>
                     <div className="border-gray-300 border-r"></div>
                     <div></div>
