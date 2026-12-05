@@ -1,6 +1,6 @@
 import CredentialsInput from "@/components/CredentialsInput";
 import { Head, router } from "@inertiajs/react";
-import { SubmitEvent, useState } from "react";
+import { ChangeEvent, SubmitEvent, useState } from "react";
 
 export default function Register () {
     
@@ -10,7 +10,7 @@ export default function Register () {
         confirmPassword: ''
     });
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => setFormData(prevState => ({...prevState, [e.target.name]: e.target.value}));
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => setFormData(prevState => ({...prevState, [e.target.name]: e.target.value}));
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
