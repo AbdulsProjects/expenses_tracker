@@ -1,5 +1,5 @@
 import CredentialsInput from "@/components/CredentialsInput";
-import { Head, router } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import { ChangeEvent, SubmitEvent, useState } from "react";
 
 export default function Login () {
@@ -25,7 +25,7 @@ export default function Login () {
                         <label className="pt-3" htmlFor="login-password">PASSWORD</label>
                         <CredentialsInput id="login-password" value={formData.password} name="password" type="password" placeholder="Password" onChange={handleChange} />
                         <button className="bg-blue-500 text-white rounded-4xl h-8 mt-4 hover:bg-blue-800 cursor-pointer">Sign In</button>
-                        <span className='text-xs pt-1 text-center'>Don't have an account?<a href='/register' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Create an account</a></span>
+                        <span className='text-xs pt-1 text-center'>Don't have an account?<Link href='/register' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Create an account</Link></span>
                     </form>
                 </div>
             </div>

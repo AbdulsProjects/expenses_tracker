@@ -1,6 +1,7 @@
 import DateInput from "@/components/DateInput";
 import { Head, router } from "@inertiajs/react";
-import MonthlyBudget from "./monthly-budget";
+import MonthlyBudget from "./monthly-budget/MonthlyBudget";
+import Expenses from "./expenses/Expenses";
 
 export default function Home() {
 
@@ -28,7 +29,7 @@ export default function Home() {
                 <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow">
                     <MonthlyBudget />
                     <div></div>
-                    <div className="border-gray-300 border-r"></div>
+                    <Expenses />
                     <div></div>
                 </div>
             </div>
