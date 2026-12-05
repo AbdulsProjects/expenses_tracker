@@ -10,5 +10,3 @@ Route::withoutMiddleware([AuthMiddleware::class])->group(function () {
     Route::inertia('/register', 'register/register')->name('register')->withoutMiddleware([AuthMiddleware::class]);
     Route::prefix('user')->group(base_path('routes/user.php'));
 });
-
-// Route::prefix('user')->withoutMiddleware([AuthMiddleware::class])->group(base_path('routes/user.php'));

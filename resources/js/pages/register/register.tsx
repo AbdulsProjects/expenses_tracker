@@ -1,5 +1,5 @@
 import CredentialsInput from "@/components/CredentialsInput";
-import { Head, router } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import { ChangeEvent, SubmitEvent, useState } from "react";
 
 export default function Register () {
@@ -37,7 +37,7 @@ export default function Register () {
                         <label className="pt-3" htmlFor="login-confirm-password">CONFIRM PASSWORD</label>
                         <CredentialsInput id="register-confirm-password" value={formData.confirmPassword} name="confirmPassword" type="password" placeholder="Confirm Password" onChange={handleChange} />
                         <button className="bg-blue-500 text-white rounded-4xl h-8 mt-4 hover:bg-blue-800 cursor-pointer">Register</button>
-                        <span className='text-xs pt-1 text-center'>Already have an account?<a href='/login' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Login</a></span>
+                        <span className='text-xs pt-1 text-center'>Already have an account?<Link href='/login' className='hover:underline text-blue-600 hover:text-blue-400 pl-2'>Login</Link></span>
                     </form>
                 </div>
             </div>
