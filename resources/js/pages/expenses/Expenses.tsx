@@ -1,12 +1,16 @@
 import { Expense } from "@/types/expense";
 import AddExpense from "./add-expense/AddExpense";
+import { lastFetchedProps } from "../home";
+import { Dispatch, SetStateAction } from "react";
 
 interface Props {
-    expenses: Expense[]
+    expenses: Expense[],
+    setExpenses: Dispatch<SetStateAction<Expense[]>>,
+    lastFetchedProps: lastFetchedProps
 }
 
 export default function Expenses (props: Props) {
-console.log(props.expenses)
+
     return (
         <div className="border-gray-300 border-r flex p-3 min-h-0">
             <div className="pr-2 border-gray-200 border-r grow flex flex-col">
@@ -31,7 +35,7 @@ console.log(props.expenses)
                 </div>
             </div>
             <div>
-                <AddExpense />
+                <AddExpense {...props} />
             </div>
         </div>
     )

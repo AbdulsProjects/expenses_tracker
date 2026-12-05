@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 class ExpenseController extends Controller
 {
     public function add(Request $request) {
+
         $fields = $request->validate([
             "name" => "required",
             "category" => ["required", "in:Bills,Eating Out,Leisure,Groceries,Health & Beauty,Home,Shopping,Transport,Misc"],
@@ -18,8 +19,16 @@ class ExpenseController extends Controller
         $fields["name"] = strip_tags($fields["name"]);
         $fields["category"] = strip_tags($fields["category"]);
         $fields["user_id"] = auth()->guard()->id();
-        Expense::create($fields);
-        return;
+        $newRow = Expense::create($fields);
+
+        // Returning the row that was just added so the client can append to the table
+        return response()->json([
+            "id" => $newRow["id"],
+            "name" => $newRow["name"],
+            "category" => $newRow["category"],
+            "amount" => $newRow["amount"],
+            "date" => $newRow["date"]
+        ]);
     }
 
     public function get(Request $request) {

@@ -1,17 +1,52 @@
-import { ChangeEvent, SubmitEvent, useState } from 'react';
+import { ChangeEvent, Dispatch, SetStateAction, SubmitEvent, useState } from 'react';
 import expenseCategoryEnum from "@/enums/expenseCategory";
-import { router } from '@inertiajs/react';
+import { lastFetchedProps } from '@/pages/home';
+import { Expense } from '@/types/expense';
 
-export default function AddExpense() {
+interface Props {
+    lastFetchedProps: lastFetchedProps,
+    setExpenses: Dispatch<SetStateAction<Expense[]>>
+}
+
+export default function AddExpense(props: Props) {
     
     const [expenseToAdd, setExpenseToAdd] = useState({name: '', category: '', amount: '', date: ''});
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setExpenseToAdd(prevState => ({...prevState, [e.target.name]: e.target.value}));
 
-
+    //Adding the expense
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        router.post('expense/add', expenseToAdd);
+
+        fetch('expense/add', {
+            method: "POST",
+            body: JSON.stringify(expenseToAdd),
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(response => response.json())
+            .then(response => {
+                //Handling validation errors
+                if (response.errors) {
+                    alert(Object.entries(response.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, ''))
+                    return;
+                }
+
+                console.log(response.date, props.lastFetchedProps);
+                if (!response.date) { return; }
+
+                //Manually pushing the added expense to the expenses array if it's in the last fetched range
+                const dateParts = response.date.split("-");
+                console.log(dateParts, props.lastFetchedProps);
+                if (parseInt(dateParts[0]) === props.lastFetchedProps?.year && parseInt(dateParts[1]) === props.lastFetchedProps?.month) {
+                    props.setExpenses(prevState => [...prevState, response]);
+                }
+
+                //Clearing the previous values
+                setExpenseToAdd({name: '', category: '', amount: '', date: ''});
+            });
     };
 
     return (

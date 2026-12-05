@@ -19,10 +19,16 @@ const monthMap = {
     12: "December"
 }
 
+export type lastFetchedProps = {
+    month: number,
+    year: number
+} | null
+
 export default function Home() {
 
     const [month, setMonth] = useState<number | null>(null);
     const [year, setYear] = useState('');
+    const [lastFetchedProps, setLastFetchedProps] = useState<lastFetchedProps>(null)
     const [expenses, setExpenses] = useState<Expense[]>([]);
 
     //Generating the date and requesting the expenses for that month
@@ -44,7 +50,10 @@ export default function Home() {
         //Requesting expenses
         fetch(`expense/get?from=${yearInt}-${month}-1&to=${toDate.getFullYear()}-${toDate.getMonth() + 1}-1`)
             .then(response => response.json())
-            .then(response => setExpenses((response ?? []).map((response: Omit<Expense, 'amount'> & {amount: string}) => ({...response, amount: parseFloat(response.amount)}))));
+            .then(response => {
+                setExpenses((response ?? []).map((response: Omit<Expense, 'amount'> & {amount: string}) => ({...response, amount: parseFloat(response.amount)})));
+                setLastFetchedProps({month: month, year: yearInt});
+            });
     };
 
     return (
@@ -70,7 +79,7 @@ export default function Home() {
                 <div className="grid grid-rows-[350px_1fr] grid-cols-2 grow min-h-0">
                     <MonthlyBudget expenses={expenses} />
                     <div></div>
-                    <Expenses expenses={expenses} />
+                    <Expenses expenses={expenses} setExpenses={setExpenses} lastFetchedProps={lastFetchedProps} />
                     <div></div>
                 </div>
             </div>
