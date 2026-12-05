@@ -3,7 +3,7 @@
 use App\Http\Middleware\AuthMiddleware;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::inertia('/', 'home')->name('home');
 
 Route::withoutMiddleware([AuthMiddleware::class])->group(function () {
     Route::inertia('/login', 'login/login')->name('login')->withoutMiddleware([AuthMiddleware::class]);
