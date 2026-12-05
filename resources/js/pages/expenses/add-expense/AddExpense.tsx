@@ -1,5 +1,6 @@
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, SubmitEvent, useState } from 'react';
 import expenseCategoryEnum from '../../../enums/expenseCategory';
+import { router } from '@inertiajs/react';
 
 export default function AddExpense() {
     
@@ -7,8 +8,14 @@ export default function AddExpense() {
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setExpenseToAdd(prevState => ({...prevState, [e.target.name]: e.target.value}));
 
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        router.post('expense/add', expenseToAdd);
+    };
+
     return (
-        <form className="flex flex-col w-50 p-2">
+        <form className="flex flex-col w-50 p-2" onSubmit={handleSubmit}>
             <h3 className="text-center font-bold text-xl">Add Expense</h3>
             <label htmlFor="add-expense-name">Name</label>
             <input className="mb-4 pl-1 h-6 border border-black" id="add-expense-name" name='name' value={expenseToAdd.name} onChange={handleChange} type="text" />

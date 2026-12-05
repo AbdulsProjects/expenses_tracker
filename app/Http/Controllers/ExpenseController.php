@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Expense;
+use Illuminate\Http\Request;
+
+class ExpenseController extends Controller
+{
+    public function add(Request $request) {
+        $fields = $request->validate([
+            "name" => "required",
+            "category" => ["required", "in:Bills,Eating Out,Leisure,Groceries,Health & Beauty,Home,Shopping,Transport,Misc"],
+            "amount" => ["required", "numeric"],
+            "date" => ["required", "date"]
+        ]);
+
+        $fields["name"] = strip_tags($fields["name"]);
+        $fields["category"] = strip_tags($fields["category"]);
+        $fields["user_id"] = auth()->guard()->id();
+        Expense::create($fields);
+        return;
+    }
+}
