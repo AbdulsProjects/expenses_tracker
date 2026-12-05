@@ -39,7 +39,7 @@ export default function AddExpense(props: Props) {
                 //Manually pushing the added expense to the expenses array if it's in the last fetched range
                 const dateParts = response.date.split("-");
                 if (parseInt(dateParts[0]) === props.lastFetchedProps?.year && parseInt(dateParts[1]) === props.lastFetchedProps?.month) {
-                    props.setExpenses(prevState => [...prevState, response]);
+                    props.setExpenses(prevState => [...prevState, {...response, amount: parseFloat(response.amount)}]);
                 }
 
                 //Clearing the previous values
