@@ -1,6 +1,11 @@
-import { ChangeEvent, KeyboardEvent, useState } from "react"
+import { Expense } from "@/types/expense";
+import { useState } from "react"
 
-export default function MonthlyBudget() {
+interface Props {
+    expenses: Expense[]
+}
+
+export default function MonthlyBudget(props: Props) {
 
     const [monthlyBudget, setMonthlyBudget] = useState('0');
     

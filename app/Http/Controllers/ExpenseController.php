@@ -24,9 +24,10 @@ class ExpenseController extends Controller
 
     public function get(Request $request) {
         $fields = $request->validate([
-            "date" => ["required", "date"],
+            "from" => ["required", "date"],
+            "to" => ["required", "date"]
         ]);
 
-        return response()->json(auth()->user()->expenses()->where("date", $fields["date"])->get(['id', 'name', 'category', 'amount', 'date']));
+        return response()->json(auth()->user()->expenses()->where("date", '>=', $fields["from"])->where("date", '<=', $fields["to"])->get(['id', 'name', 'category', 'amount', 'date']));
     }
 }
