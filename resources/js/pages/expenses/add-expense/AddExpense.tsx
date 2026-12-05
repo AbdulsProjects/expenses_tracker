@@ -1,5 +1,5 @@
 import { ChangeEvent, SubmitEvent, useState } from 'react';
-import expenseCategoryEnum from '../../../enums/expenseCategory';
+import expenseCategoryEnum from "@/enums/expenseCategory";
 import { router } from '@inertiajs/react';
 
 export default function AddExpense() {

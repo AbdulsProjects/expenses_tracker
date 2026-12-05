@@ -1,6 +1,7 @@
 import AddExpense from "./add-expense/AddExpense";
 
 export default function Expenses () {
+
     return (
         <div className="border-gray-300 border-r flex p-3">
             <div className="border-gray-200 border-r grow">

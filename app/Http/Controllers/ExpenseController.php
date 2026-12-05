@@ -21,4 +21,12 @@ class ExpenseController extends Controller
         Expense::create($fields);
         return;
     }
+
+    public function get(Request $request) {
+        $fields = $request->validate([
+            "date" => ["required", "date"],
+        ]);
+
+        return response()->json(auth()->user()->expenses()->where("date", $fields["date"])->get(['id', 'name', 'category', 'amount', 'date']));
+    }
 }
