@@ -5,5 +5,5 @@ export type Expense = {
     category: keyof typeof expenseCategoryEnum,
     name: string,
     amount: number,
-    date: Date
+    date: string
 }
