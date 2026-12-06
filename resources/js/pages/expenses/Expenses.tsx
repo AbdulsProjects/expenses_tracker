@@ -3,6 +3,7 @@ import AddExpense from "./add-expense/AddExpense";
 import { lastFetchedProps } from "../home";
 import { Dispatch, SetStateAction, useState } from "react";
 import EditExpense from "./edit-expense/EditExpense";
+import expenseCategoryEnum from "@/enums/expenseCategory";
 
 interface Props {
     expenses: Expense[],
@@ -10,9 +11,13 @@ interface Props {
     lastFetchedProps: lastFetchedProps
 }
 
+type SortValues = "amountDesc" | "amountAsc" | "dateDesc" | "dateAsc";
+
 export default function Expenses (props: Props) {
 
     const [expenseToEdit, setExpenseToEdit] = useState<Expense | null>(null);
+    const [sortValue, setSortValue] = useState<SortValues>("dateDesc");
+    const [filterValue, setFilterValue] = useState("");
 
     const deleteExpense = (expense: Expense) => {
         fetch(`expense/delete/${expense.id}`, {
@@ -37,6 +42,20 @@ export default function Expenses (props: Props) {
             <div className="border-gray-300 border-r flex p-3 min-h-0">
                 <div className="pr-2 border-gray-200 border-r grow flex flex-col">
                     <h3 className="text-center font-bold text-xl">Expenses</h3>
+                    <div className="pb-1 flex gap-1">
+                        <label htmlFor="expenses-filter">View:</label>
+                        <select className="pl-1 border border-black bg-white" id="expenses-filter" value={filterValue} onChange={(e) => setFilterValue(e.target.value)} autoComplete="off">
+                            <option value="">All</option>
+                            {Object.keys(expenseCategoryEnum).map(category => <option key={category}>{category}</option>)}
+                        </select>
+                        <label className='pl-3' htmlFor="expenses-sort">Sort:</label>
+                        <select className="pl-1 border border-black bg-white" id="expenses-sort" value={sortValue} onChange={(e) => setSortValue(e.target.value as SortValues)} autoComplete="off">
+                            <option value="dateDesc">Newest to Oldest</option>
+                            <option value="dateAsc">Oldest To Newest</option>
+                            <option value="amountDesc">Amount High to Low</option>
+                            <option value="amountAsc">Amount Low to High</option>
+                        </select>
+                    </div>
                     <div className="grow border-black border overflow-auto min-h-0">
                         <table className="w-full">
                             <thead>
@@ -49,7 +68,18 @@ export default function Expenses (props: Props) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {props.expenses.map((expense, index) => 
+                                {props.expenses.filter(expense => !filterValue || expense.category === filterValue).sort((a, b) => {
+                                    switch (sortValue) {
+                                        case "dateDesc":
+                                            return new Date(b.date).getTime() - new Date(a.date).getTime();
+                                        case "dateAsc":
+                                            return new Date(a.date).getTime() - new Date(b.date).getTime();
+                                        case "amountDesc":
+                                            return b.amount - a.amount;
+                                        case "amountAsc":
+                                            return a.amount - b.amount;
+                                    }
+                                }).map((expense, index) => 
                                     <tr className={index % 2 ? "bg-blue-100" : undefined} key={expense.id}>
                                         <td className="border-r pl-1 border-black">{expense.name}</td>
                                         <td className="border-r pl-1 border-black">{expense.category}</td>
