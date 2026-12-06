@@ -12,12 +12,14 @@ export default function MonthlyBudget(props: Props) {
     const [appliedMonthlyBudget, setAppliedMonthlyBudget] = useState(parseFloat(usePage().props.auth.user?.monthly_budget ?? '0')); //Value used for the remaining budget calculations. Is updated when the SQL field is updated
     
     const updateMonthlyBudget = () => {
-        fetch(`user/monthly_budget`, {
+        fetch(`/user/monthly_budget`, {
             method: "PUT",
             body: JSON.stringify({monthlyBudget}),
             headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content,
+                'X-Requested-With': 'XMLHttpRequest'
             }
         }).then(response => {
             if (response.ok) {

@@ -51,7 +51,7 @@ export default function Home() {
         const toDate = new Date(yearInt, month);
 
         //Requesting expenses
-        fetch(`expense/get?from=${yearInt}-${month}-1&to=${toDate.getFullYear()}-${toDate.getMonth() + 1}-1`)
+        fetch(`/expense/get?from=${yearInt}-${month}-1&to=${toDate.getFullYear()}-${toDate.getMonth() + 1}-1`)
             .then(response => response.json())
             .then(response => {
                 setExpenses((response ?? []).map((response: Omit<Expense, 'amount'> & {amount: string}) => ({...response, amount: parseFloat(response.amount)})));

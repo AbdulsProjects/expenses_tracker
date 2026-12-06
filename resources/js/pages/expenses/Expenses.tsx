@@ -20,11 +20,13 @@ export default function Expenses (props: Props) {
     const [filterValue, setFilterValue] = useState("");
 
     const deleteExpense = (expense: Expense) => {
-        fetch(`expense/delete/${expense.id}`, {
+        fetch(`/expense/delete/${expense.id}`, {
             method: "DELETE",
             headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content,
+                'X-Requested-With': 'XMLHttpRequest'
             }
         })
             .then(response => {
