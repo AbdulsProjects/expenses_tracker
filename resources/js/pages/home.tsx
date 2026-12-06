@@ -62,7 +62,7 @@ export default function Home() {
     return (
         <>
             <Head title="Home" />
-            <div className="h-screen flex flex-col">
+            <div className="h-screen flex flex-col min-w-350 min-h-187.5">
                 <div className="sticky top-0 bg-linear-to-r from-blue-500 via-cyan-500 to-blue-500 flex py-1 px-4">
                     <span className="text-white mr-auto">Expenses Tracker</span>
                     <form className="flex gap-3" onSubmit={fetchExpenses}>
