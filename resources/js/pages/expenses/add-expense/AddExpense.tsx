@@ -18,7 +18,7 @@ export default function AddExpense(props: Props) {
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        fetch('expense/add', {
+        fetch('/expense/add', {
             method: "POST",
             body: JSON.stringify(expenseToAdd),
             headers: {

@@ -1,7 +1,7 @@
 import { Head, router } from "@inertiajs/react";
 import MonthlyBudget from "./monthly-budget/MonthlyBudget";
 import Expenses from "./expenses/Expenses";
-import { useState, SubmitEvent } from "react";
+import { useState, SubmitEvent, useEffect } from "react";
 import { Expense } from "@/types/expense";
 import Breakdown from "./breakdown/Breakdown";
 
@@ -27,15 +27,23 @@ export type lastFetchedProps = {
 
 export default function Home() {
 
-    const [month, setMonth] = useState<number | null>(null);
-    const [year, setYear] = useState('');
+    const [month, setMonth] = useState<number | null>(new Date().getMonth() + 1);
+    const [year, setYear] = useState(new Date().getFullYear().toString());
     const [lastFetchedProps, setLastFetchedProps] = useState<lastFetchedProps>(null)
     const [expenses, setExpenses] = useState<Expense[]>([]);
 
+    //Fetching the current month's expenses on mount    
+    useEffect(() => {
+        fetchExpenses(year, month);
+    }, [])
+
     //Generating the date and requesting the expenses for that month
-    const fetchExpenses = (e: SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        
+        fetchExpenses(year, month);
+    };
+
+    const fetchExpenses = (year: string | null, month: number | null) => {
         if (month === null || !year) { 
             alert("Enter a date");
             return;
@@ -57,7 +65,7 @@ export default function Home() {
                 setExpenses((response ?? []).map((response: Omit<Expense, 'amount'> & {amount: string}) => ({...response, amount: parseFloat(response.amount)})));
                 setLastFetchedProps({month: month, year: yearInt});
             });
-    };
+    }
 
     return (
         <>
@@ -65,7 +73,7 @@ export default function Home() {
             <div className="h-screen flex flex-col min-w-350 min-h-187.5">
                 <div className="sticky top-0 bg-linear-to-r from-blue-500 via-cyan-500 to-blue-500 flex py-1 px-4">
                     <span className="text-white mr-auto">Expenses Tracker</span>
-                    <form className="flex gap-3" onSubmit={fetchExpenses}>
+                    <form className="flex gap-3" onSubmit={handleSubmit}>
                         <span className="text-white">Expenses For Year</span>
                         <select className="pl-1 bg-white" value={month ?? ''} onChange={(e) => setMonth(e.target.value ? parseInt(e.target.value) : null)} autoComplete="off">
                             <option value=""></option>
@@ -81,7 +89,7 @@ export default function Home() {
                 </div>
                 <div className="grid grid-rows-[350px_1fr] grid-cols-[1fr_600px] grow min-h-0">
                     {!lastFetchedProps && 
-                        <span className="centralise text-4xl italic font-bold">Select a date to view your expenses</span>
+                        <span className="centralise text-4xl italic font-bold">Loading...</span>
                     ||
                         <>
                             <MonthlyBudget expenses={expenses} />
