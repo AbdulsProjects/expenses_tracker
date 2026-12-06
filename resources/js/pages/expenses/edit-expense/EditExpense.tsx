@@ -1,5 +1,4 @@
 import expenseCategoryEnum from "@/enums/expenseCategory";
-import { getCsrfToken } from "@/lib/utils";
 import { lastFetchedProps } from "@/pages/home";
 import { Expense } from "@/types/expense"
 import { ChangeEvent, SubmitEvent, Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
@@ -33,7 +32,7 @@ export default function EditExpense (props: Props) {
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': getCsrfToken(),
+                'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as any)?.content,
                 'X-Requested-With': 'XMLHttpRequest'
             }
         }).then(response => {

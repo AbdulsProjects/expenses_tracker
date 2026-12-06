@@ -51,4 +51,8 @@ class UserController extends Controller
 
         auth()->guard()->user()->update(["monthly_budget" => $fields["monthlyBudget"]]);
     }
+
+    public function getCsrfToken() {
+        return response()->json(["csrfToken" => csrf_token()]);
+    }
 }

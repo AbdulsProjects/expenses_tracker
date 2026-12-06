@@ -35,6 +35,16 @@ export default function Home() {
     //Fetching the current month's expenses on mount    
     useEffect(() => {
         fetchExpenses(year, month);
+        
+        //Updating the csrf token
+        fetch('/user/csrf-token')
+            .then(response => response.json())
+            .then(response => {
+                if (response.csrfToken) {
+                    (document.querySelector('meta[name="csrf-token"]') as any).content = response.csrfToken;
+                }
+            });
+
     }, [])
 
     //Generating the date and requesting the expenses for that month
