@@ -78,9 +78,15 @@ export default function Home() {
                     <button className="text-white hover:text-gray-300 cursor-pointer hover:underline ml-auto" onClick={() => router.post("user/logout")}>Log Out</button>
                 </div>
                 <div className="grid grid-rows-[350px_1fr] grid-cols-[1fr_600px] grow min-h-0">
-                    <MonthlyBudget expenses={expenses} />
-                    <Breakdown expenses={expenses} />
-                    <Expenses expenses={expenses} setExpenses={setExpenses} lastFetchedProps={lastFetchedProps} />
+                    {!lastFetchedProps && 
+                        <span className="centralise text-4xl italic font-bold">Select a date to view your expenses</span>
+                    ||
+                        <>
+                            <MonthlyBudget expenses={expenses} />
+                            <Breakdown expenses={expenses} />
+                            <Expenses expenses={expenses} setExpenses={setExpenses} lastFetchedProps={lastFetchedProps} />
+                        </>
+                    }
                 </div>
             </div>
         </>

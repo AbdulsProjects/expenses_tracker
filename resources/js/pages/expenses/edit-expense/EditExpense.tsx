@@ -61,7 +61,7 @@ export default function EditExpense (props: Props) {
     }
 
     return (
-        <dialog id="edit-expense-dialog" className="p-2 border border-black rounded-xl centralised-dialog" ref={dialogRef} onClose={props.closeDialog}>
+        <dialog id="edit-expense-dialog" className="p-2 border border-black rounded-xl centralise" ref={dialogRef} onClose={props.closeDialog}>
             <h3 className="text-center font-bold text-xl pb-2">Edit Expense</h3>
             <form className="grid grid-cols-[auto_1fr] gap-1" onSubmit={editExpense}>
                 <label htmlFor="edit-expense-name">Name</label>
