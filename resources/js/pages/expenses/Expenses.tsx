@@ -83,7 +83,7 @@ export default function Expenses (props: Props) {
                                     <tr className={index % 2 ? "bg-blue-100" : undefined} key={expense.id}>
                                         <td className="border-r pl-1 border-black">{expense.name}</td>
                                         <td className="border-r pl-1 border-black">{expense.category}</td>
-                                        <td className="border-r pl-1 border-black">{expense.date}</td>
+                                        <td className="border-r pl-1 border-black">{expense.date.split("-").reverse().join("/")}</td>
                                         <td className="text-end border-r pr-1 border-black">£{expense.amount.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                                         <td>
                                             <div className="flex justify-end pr-2">
