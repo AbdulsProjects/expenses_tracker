@@ -1,3 +1,4 @@
+import { getCsrfToken } from "@/lib/utils";
 import { Expense } from "@/types/expense";
 import { usePage } from "@inertiajs/react";
 import { useState } from "react"
@@ -18,6 +19,7 @@ export default function MonthlyBudget(props: Props) {
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': getCsrfToken(),
                 'X-Requested-With': 'XMLHttpRequest'
             }
         }).then(response => {

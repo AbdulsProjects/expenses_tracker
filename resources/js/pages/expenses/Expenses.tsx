@@ -18,7 +18,7 @@ export default function Expenses (props: Props) {
     const [expenseToEdit, setExpenseToEdit] = useState<Expense | null>(null);
     const [sortValue, setSortValue] = useState<SortValues>("dateDesc");
     const [filterValue, setFilterValue] = useState("");
-
+console.log(csrfToken)
     const deleteExpense = (expense: Expense) => {
         fetch(`/expense/delete/${expense.id}`, {
             method: "DELETE",

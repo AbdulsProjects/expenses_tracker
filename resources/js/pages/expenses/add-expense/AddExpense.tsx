@@ -2,6 +2,7 @@ import { ChangeEvent, Dispatch, SetStateAction, SubmitEvent, useState } from 're
 import expenseCategoryEnum from "@/enums/expenseCategory";
 import { lastFetchedProps } from '@/pages/home';
 import { Expense } from '@/types/expense';
+import { getCsrfToken } from '@/lib/utils';
 
 interface Props {
     lastFetchedProps: lastFetchedProps,
@@ -24,6 +25,7 @@ export default function AddExpense(props: Props) {
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': getCsrfToken(),
                 'X-Requested-With': 'XMLHttpRequest'
             }
         })
