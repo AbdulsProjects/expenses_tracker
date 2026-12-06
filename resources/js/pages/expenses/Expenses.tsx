@@ -38,6 +38,35 @@ export default function Expenses (props: Props) {
             });
     }
 
+    //Exporting the currently viewed expenses to CSV
+    const exportToCsv = () => {
+        if (!props.lastFetchedProps) { 
+            alert("Select a date to export expenses");
+            return;
+        }
+        const csvContent = filteredExpenses.reduce((result, expense) => `${result}${expense.name},${expense.category},${expense.date},${expense.amount}\n`, "data:text/csv;charset=utf-8,Name,Category,Date,Amount\n");
+        const link = document.createElement("a");
+        link.setAttribute("href", encodeURI(csvContent));
+        link.setAttribute("download", `${filterValue ? filterValue : 'All'}_Expenses_${props.lastFetchedProps.year}_${props.lastFetchedProps.month}`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    //Applying any sorts and filters
+    const filteredExpenses = props.expenses.filter(expense => !filterValue || expense.category === filterValue).sort((a, b) => {
+        switch (sortValue) {
+            case "dateDesc":
+                return new Date(b.date).getTime() - new Date(a.date).getTime();
+            case "dateAsc":
+                return new Date(a.date).getTime() - new Date(b.date).getTime();
+            case "amountDesc":
+                return b.amount - a.amount;
+            case "amountAsc":
+                return a.amount - b.amount;
+        }
+    })
+
     return (
         <>
             {expenseToEdit && <EditExpense expense={expenseToEdit} closeDialog={() => setExpenseToEdit(null)} {...props} />}
@@ -57,6 +86,7 @@ export default function Expenses (props: Props) {
                             <option value="amountDesc">Amount High to Low</option>
                             <option value="amountAsc">Amount Low to High</option>
                         </select>
+                        <button className="rounded-sm border-gray-400 border hover:bg-gray-300 cursor-pointer px-3 ml-auto" onClick={exportToCsv}>Export to CSV</button>
                     </div>
                     <div className="grow border-black border overflow-auto min-h-0">
                         <table className="w-full">
@@ -70,18 +100,7 @@ export default function Expenses (props: Props) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {props.expenses.filter(expense => !filterValue || expense.category === filterValue).sort((a, b) => {
-                                    switch (sortValue) {
-                                        case "dateDesc":
-                                            return new Date(b.date).getTime() - new Date(a.date).getTime();
-                                        case "dateAsc":
-                                            return new Date(a.date).getTime() - new Date(b.date).getTime();
-                                        case "amountDesc":
-                                            return b.amount - a.amount;
-                                        case "amountAsc":
-                                            return a.amount - b.amount;
-                                    }
-                                }).map((expense, index) => 
+                                {filteredExpenses.map((expense, index) => 
                                     <tr className={index % 2 ? "bg-blue-100" : undefined} key={expense.id}>
                                         <td className="border-r pl-1 border-black">{expense.name}</td>
                                         <td className="border-r pl-1 border-black">{expense.category}</td>
