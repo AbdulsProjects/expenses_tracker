@@ -39,4 +39,38 @@ class ExpenseController extends Controller
 
         return response()->json(auth()->user()->expenses()->where("date", '>=', $fields["from"])->where("date", '<=', $fields["to"])->get(['id', 'name', 'category', 'amount', 'date']));
     }
+
+    public function edit(Expense $expense, Request $request) {
+        if (auth()->guard()->id() !== $expense["user_id"]) {
+            return response()->json("You cannot edit another user's expense", 403);
+        }
+
+        $fields = $request->validate([
+            "name" => "required",
+            "category" => ["required", "in:Bills,Eating Out,Leisure,Groceries,Health & Beauty,Home,Shopping,Transport,Misc"],
+            "amount" => ["required", "numeric"],
+            "date" => ["required", "date"]
+        ]);
+
+        $fields["name"] = strip_tags($fields["name"]);
+        $fields["category"] = strip_tags($fields["category"]);
+
+        $expense->update($fields);
+
+        //Returning the updated row so the client can update. The row is returned as name & category get transformed, so the client could have mismatched values
+        return response()->json([
+            "id" => $expense["id"],
+            "name" => $expense["name"],
+            "category" => $expense["category"],
+            "amount" => $expense["amount"],
+            "date" => $expense["date"]
+        ]);
+    }
+
+    public function delete(Expense $expense) {
+        if (auth()->guard()->id() !== $expense["user_id"]) {
+            return response()->json("You cannot delete another user's expense", 403);
+        }
+        $expense->delete();
+    }
 }

@@ -17,7 +17,7 @@ export default function MonthlyBudget(props: Props) {
             </div>
             <div className="flex items-center justify-center">
                 Monthly Budget £
-                <input className="border-black border w-25 h-6" type="number" min="1" step="any" value={monthlyBudget} onChange={(e) => setMonthlyBudget(e.target.value)} />
+                <input className="border-black border w-25 h-6" type="number" min="1" step="any" value={monthlyBudget} onChange={(e) => setMonthlyBudget(e.target.value)} autoComplete="off" />
                 <button className="bg-white rounded-sm w-15 border-gray-400 border hover:bg-gray-300 cursor-pointer ml-1">
                     <span>Apply</span>
                 </button>

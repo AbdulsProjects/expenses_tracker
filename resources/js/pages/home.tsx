@@ -65,12 +65,12 @@ export default function Home() {
                     <span className="text-white mr-auto">Expenses Tracker</span>
                     <div className="flex gap-3">
                         <span className="text-white">Expenses For Year</span>
-                        <select className="pl-1 bg-white" value={month ?? ''} onChange={(e) => setMonth(e.target.value ? parseInt(e.target.value) : null)}>
+                        <select className="pl-1 bg-white" value={month ?? ''} onChange={(e) => setMonth(e.target.value ? parseInt(e.target.value) : null)} autoComplete="off">
                             <option value=""></option>
                             {Object.entries(monthMap).map(monthPair => <option value={monthPair[0]} key={monthPair[0]}>{monthPair[1]}</option>)}
                         </select>
                         <span className="text-white">of Year </span>
-                        <input className="pl-1 bg-white w-20" type="number" value={year} onChange={(e) => setYear(e.target.value)} />
+                        <input className="pl-1 bg-white w-20" type="number" value={year} onChange={(e) => setYear(e.target.value)} autoComplete="off" />
                         <button className="bg-white rounded-sm w-6 h-6 flex items-center pl-1.25 border-gray-400 border hover:bg-gray-300 cursor-pointer" onClick={fetchExpenses}>
                             <span>&#9654;</span>
                         </button>
