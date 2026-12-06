@@ -1,7 +1,7 @@
 import { Head, router } from "@inertiajs/react";
 import MonthlyBudget from "./monthly-budget/MonthlyBudget";
 import Expenses from "./expenses/Expenses";
-import { useState } from "react";
+import { useState, SubmitEvent } from "react";
 import { Expense } from "@/types/expense";
 import Breakdown from "./breakdown/Breakdown";
 
@@ -33,7 +33,9 @@ export default function Home() {
     const [expenses, setExpenses] = useState<Expense[]>([]);
 
     //Generating the date and requesting the expenses for that month
-    const fetchExpenses = () => {
+    const fetchExpenses = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        
         if (month === null || !year) { 
             alert("Enter a date");
             return;
@@ -63,7 +65,7 @@ export default function Home() {
             <div className="h-screen flex flex-col">
                 <div className="sticky top-0 bg-linear-to-r from-blue-500 via-cyan-500 to-blue-500 flex py-1 px-4">
                     <span className="text-white mr-auto">Expenses Tracker</span>
-                    <div className="flex gap-3">
+                    <form className="flex gap-3" onSubmit={fetchExpenses}>
                         <span className="text-white">Expenses For Year</span>
                         <select className="pl-1 bg-white" value={month ?? ''} onChange={(e) => setMonth(e.target.value ? parseInt(e.target.value) : null)} autoComplete="off">
                             <option value=""></option>
@@ -71,10 +73,10 @@ export default function Home() {
                         </select>
                         <span className="text-white">of Year </span>
                         <input className="pl-1 bg-white w-20" type="number" value={year} onChange={(e) => setYear(e.target.value)} autoComplete="off" />
-                        <button className="bg-white rounded-sm w-6 h-6 flex items-center pl-1.25 border-gray-400 border hover:bg-gray-300 cursor-pointer" onClick={fetchExpenses}>
+                        <button className="bg-white rounded-sm w-6 h-6 flex items-center pl-1.25 border-gray-400 border hover:bg-gray-300 cursor-pointer">
                             <span>&#9654;</span>
                         </button>
-                    </div>
+                    </form>
                     <button className="text-white hover:text-gray-300 cursor-pointer hover:underline ml-auto" onClick={() => router.post("user/logout")}>Log Out</button>
                 </div>
                 <div className="grid grid-rows-[350px_1fr] grid-cols-[1fr_600px] grow min-h-0">
