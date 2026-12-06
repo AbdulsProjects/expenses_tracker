@@ -30,7 +30,7 @@ export default function AddExpense(props: Props) {
             .then(response => {
                 //Handling validation errors
                 if (response.errors) {
-                    alert(Object.entries(response.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, ''))
+                    alert(Object.entries(response.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, ''));
                     return;
                 }
 

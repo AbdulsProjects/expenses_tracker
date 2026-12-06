@@ -42,4 +42,13 @@ class UserController extends Controller
         auth()->guard()->logout();
         return redirect('/');
     }
+
+    //Updating the monthly budget
+    public function editMonthlyBudget(Request $request) {
+        $fields = $request->validate([
+            "monthlyBudget" => ["required", "numeric"]
+        ]);
+
+        auth()->guard()->user()->update(["monthly_budget" => $fields["monthlyBudget"]]);
+    }
 }

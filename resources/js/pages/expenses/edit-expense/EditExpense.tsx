@@ -25,7 +25,7 @@ export default function EditExpense (props: Props) {
 
     const editExpense = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log('here')
+
         fetch(`expense/edit/${newExpense.id}`, {
             method: "PUT",
             body: JSON.stringify(newExpense),
@@ -41,7 +41,7 @@ export default function EditExpense (props: Props) {
                 response.json().then(response => {
                     //Handling validation errors
                     if (response.errors) {
-                        alert(Object.entries(response.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, ''))
+                        alert(Object.entries(response.errors).reduce((result, error, index) => `${result}${index ? '\n' : ''}${error[0]}: ${error[1]}`, ''));
                         return;
                     }
 

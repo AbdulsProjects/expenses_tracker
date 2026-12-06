@@ -3,6 +3,7 @@ export type User = {
     username: string;
     created_at: string;
     updated_at: string;
+    monthly_budget: string;
 };
 
 export type Auth = {
